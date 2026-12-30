@@ -73,8 +73,12 @@ function say(p) {
   stats.forEach((s, i) => {
     const a = ease(part(p, .7 + i * .035, .84 + i * .035)); s.style.opacity = a;
     s.style.transform = `translate(${(i % 2 ? 1 : -1) * (1 - a) * 60}px,${(1 - a) * 20}px)`;
-    const b = s.firstElementChild, to = +b.dataset.to, v = to * a, dec = to % 1 ? 1 : 0;
-    b.textContent = v.toLocaleString('en-GB', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + (b.dataset.unit || '');
+    /* the count runs on time, not on scroll, so a visitor who stops here never reads a half-counted figure */
+    if (a > 0 && !s.seen) s.seen = performance.now();
+    if (s.done || !s.seen) return;
+    const b = s.firstElementChild, to = +b.dataset.to, k = calm ? 1 : clamp((performance.now() - s.seen) / 800), dec = to % 1 ? 1 : 0;
+    b.textContent = (to * (1 - (1 - k) ** 3)).toLocaleString('en-GB', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + (b.dataset.unit || '');
+    s.done = k === 1;
   });
 }
 
