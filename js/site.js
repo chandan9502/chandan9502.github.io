@@ -19,7 +19,7 @@ const mast = $('#mast');
 mast.innerHTML = [...'CHANDAN'].map((c, i) => `<span aria-hidden="true" style="--i:${i}">${c}</span>`).join('');
 const screens = [
   '<img src="img/s-waitlens.webp" alt="">',
-  '<pre>$ raglens check answer.txt\n\n30 seconds in the source\n<mark>60</mark> seconds in the answer\n\npartially supported</pre>',
+  '<pre>$ raglens evaluate ...\n\n30 seconds in the source\n<mark>60</mark> seconds in the answer\n\npartially supported</pre>',
   '<img src="img/s-schoolradius.webp" alt="">',
   '<pre>$ piimask mask ticket.txt\n\nMy email is <mark>&lt;EMAIL_1&gt;</mark>\nand my postcode is\n<mark>&lt;UK_POSTCODE_1&gt;</mark></pre>',
   '<img src="img/s-rentlens.webp" alt="">'
